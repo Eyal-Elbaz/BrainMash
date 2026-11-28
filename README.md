@@ -100,7 +100,7 @@ bun run package:win     # Windows installer (.exe)
 bun run package:linux   # Linux AppImage + Arch/Manjaro pacman package
 ```
 
-Artifacts land in `release/`. Build the Linux package on Linux and the Windows installer on Windows
+Artifacts land in `dist/`. Build the Linux package on Linux and the Windows installer on Windows
 (or matching CI runners) for the most reliable native output.
 
 **Where your data lives:** the desktop app writes `brainmash.db` and `brainmash-data.json` in its

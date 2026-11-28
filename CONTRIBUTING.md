@@ -21,7 +21,7 @@ Useful scripts:
 | `bun run dev`                                   | Start the dev server.                           |
 | `bun run build`                                 | Production web build into `.output/`.           |
 | `bun run build:desktop`                         | Build the embedded server for the Electron app. |
-| `bun run package:linux` / `bun run package:win` | Build installers into `release/`.               |
+| `bun run package:linux` / `bun run package:win` | Build installers into `dist/`.                  |
 | `bun run lint`                                  | ESLint + Prettier checks.                       |
 | `bun run format`                                | Format with Prettier.                           |
 
