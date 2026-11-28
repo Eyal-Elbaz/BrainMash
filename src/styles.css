@@ -1,0 +1,347 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/assistant";
+@import "@fontsource-variable/frank-ruhl-libre";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+/*
+ * Tailwind wraps `hover:` in `@media (hover: hover)`, so anything revealed only on
+ * hover is unreachable on a touch screen. `hover-none:` reveals it permanently there.
+ */
+@custom-variant hover-none (@media (hover: none));
+
+/*
+ * Design system — "Editorial archival workspace".
+ * Warm paper canvas, ochre accent, Frank Ruhl Libre display + Assistant UI.
+ * All colors are oklch tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-drawer: var(--drawer);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Assistant Variable", "Assistant", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Frank Ruhl Libre Variable", "Frank Ruhl Libre", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow-drawer: 0 1px 2px oklch(0.216 0.006 55 / 0.04);
+  --shadow-lift:
+    0 14px 32px -16px oklch(0.216 0.006 55 / 0.42), 0 2px 6px -2px oklch(0.216 0.006 55 / 0.12);
+}
+
+:root {
+  --radius: 0.25rem;
+  --paper: oklch(0.985 0.006 86);
+  --drawer: oklch(0.96 0.01 82);
+  --background: var(--paper);
+  --foreground: oklch(0.216 0.006 55);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.483 0.135 42);
+  --primary-foreground: oklch(0.99 0.003 85);
+  --secondary: var(--drawer);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--drawer);
+  --muted-foreground: oklch(0.548 0.012 65);
+  --accent: oklch(0.483 0.135 42);
+  --accent-foreground: oklch(0.99 0.003 85);
+  --destructive: oklch(0.52 0.19 25);
+  --destructive-foreground: oklch(0.99 0.003 85);
+  --border: oklch(0.216 0.006 55 / 9%);
+  --frame: oklch(0.216 0.006 55 / 22%);
+  --ok: oklch(0.62 0.09 155);
+  --input: oklch(0.216 0.006 55 / 10%);
+  --ring: oklch(0.483 0.135 42 / 35%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: oklch(0.185 0.008 60);
+  --drawer: oklch(0.222 0.009 60);
+  --background: var(--paper);
+  --foreground: oklch(0.925 0.012 85);
+  --card: oklch(0.245 0.009 60);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.245 0.009 60);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.74 0.12 52);
+  --primary-foreground: oklch(0.2 0.01 55);
+  --secondary: var(--drawer);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--drawer);
+  --muted-foreground: oklch(0.69 0.014 75);
+  --accent: oklch(0.74 0.12 52);
+  --accent-foreground: oklch(0.2 0.01 55);
+  --destructive: oklch(0.7 0.18 25);
+  --destructive-foreground: oklch(0.18 0.01 55);
+  --border: oklch(0.925 0.012 85 / 10%);
+  --frame: oklch(0.925 0.012 85 / 24%);
+  --input: oklch(0.925 0.012 85 / 14%);
+  --ring: oklch(0.74 0.12 52 / 45%);
+  --ok: oklch(0.72 0.12 155);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --paper: oklch(0.185 0.008 60);
+    --drawer: oklch(0.222 0.009 60);
+    --background: var(--paper);
+    --foreground: oklch(0.925 0.012 85);
+    --card: oklch(0.245 0.009 60);
+    --card-foreground: var(--foreground);
+    --popover: oklch(0.245 0.009 60);
+    --popover-foreground: var(--foreground);
+    --primary: oklch(0.74 0.12 52);
+    --primary-foreground: oklch(0.2 0.01 55);
+    --secondary: var(--drawer);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--drawer);
+    --muted-foreground: oklch(0.69 0.014 75);
+    --accent: oklch(0.74 0.12 52);
+    --accent-foreground: oklch(0.2 0.01 55);
+    --destructive: oklch(0.7 0.18 25);
+    --destructive-foreground: oklch(0.18 0.01 55);
+    --border: oklch(0.925 0.012 85 / 10%);
+    --frame: oklch(0.925 0.012 85 / 24%);
+    --input: oklch(0.925 0.012 85 / 14%);
+    --ring: oklch(0.74 0.12 52 / 45%);
+    --ok: oklch(0.72 0.12 155);
+  }
+}
+
+/* Reading size — chosen in Settings; shared by note prose and the editor preview. */
+:root {
+  --reading-size: 1.18rem;
+  --reading-leading: 1.9;
+}
+/* Reading width — chosen in Settings; the editor sits a little wider. */
+:root {
+  --note-width: 70ch;
+  --note-editor-width: 92ch;
+}
+html[data-text-size="compact"] {
+  --reading-size: 1.05rem;
+  --reading-leading: 1.8;
+}
+html[data-text-size="large"] {
+  --reading-size: 1.34rem;
+  --reading-leading: 2;
+}
+
+.note-prose {
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
+}
+
+@keyframes settings-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.settings-enter {
+  animation: settings-enter 170ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dialog-enter {
+  animation: dialog-in 150ms ease-out;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 15%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--foreground) 15%, transparent);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@utility label-caps {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+
+/* ------------------------------------------------------------------ */
+/* Window chrome — custom title bar and frame (desktop app only)       */
+/* ------------------------------------------------------------------ */
+
+html {
+  --titlebar-h: 0px;
+}
+html[data-shell="electron"] {
+  --titlebar-h: 38px;
+}
+
+.app-shell {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* A hairline frame drawn above everything, hidden when maximized. */
+html[data-shell="electron"] .app-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  border: 1px solid var(--frame);
+}
+html[data-shell="electron"][data-maximized="true"] .app-shell::after {
+  border-color: transparent;
+}
+
+.titlebar {
+  display: none;
+  height: var(--titlebar-h);
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding-inline-start: 14px;
+  background: var(--drawer);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+html[data-shell="electron"] .titlebar {
+  display: flex;
+}
+html[data-platform="darwin"] .titlebar {
+  padding-inline-start: 84px;
+}
+
+.titlebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--foreground);
+}
+.titlebar-context {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.titlebar-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  -webkit-app-region: no-drag;
+}
+.titlebar-controls {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+html[data-platform="darwin"] .titlebar-controls {
+  display: none;
+}
+.titlebar-controls button {
+  display: flex;
+  width: 46px;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+.titlebar-controls button:hover {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+}
+.titlebar-controls button.is-close:hover {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
